@@ -1137,10 +1137,45 @@
 
 /* phones: slides stack at their natural height */
 @media (max-width: 809px) {
+  /* a solid black band across the top, flush with the browser's black status bar, so nothing
+     scrolls visibly behind the marks */
+  .pg-bar {
+    padding: calc(env(safe-area-inset-top, 0px) + 8px) max(15px, env(safe-area-inset-right, 0px)) 8px
+      max(15px, env(safe-area-inset-left, 0px));
+    background: #111;
+  }
+  .pg-bar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 20px;
+    background: linear-gradient(#111, rgb(17 17 17 / 0));
+    pointer-events: none;
+  }
+  .pg-marks {
+    padding: 0;
+    gap: 8px;
+    background: none;
+    box-shadow: none;
+    color: rgb(255 255 255 / 0.5);
+    font-size: 13px;
+  }
+  .pg-marks img:first-child {
+    height: 18px;
+  }
+  .pg-marks img:last-child {
+    height: 28px;
+  }
   .pg-slide {
     min-height: 0;
-    gap: 32px;
-    padding: 110px 0 40px;
+    gap: 28px;
+    padding: 84px 0 16px;
+    scroll-margin-top: 0;
+  }
+  .pg-cover {
+    padding-top: 96px;
   }
   .pg .pg-split {
     grid-template-columns: 1fr;
@@ -1199,17 +1234,22 @@
     gap: 10px;
     margin-right: calc(-1 * max(15px, env(safe-area-inset-right, 0px)));
     padding-right: 15px;
+    /* a scroller clips on every side, so leave room above for the phone's bezel and its lift */
+    margin-top: -12px;
+    padding-top: 12px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
   }
+  /* every phone is a snap point; with only the first one, mandatory snapping pulled each swipe
+     straight back to the start */
   .pg-work li {
     flex: none;
     width: 62vw;
+    scroll-snap-align: start;
   }
   .pg-work li:first-child {
     width: 74vw;
-    scroll-snap-align: start;
   }
   .pg-nudge {
     margin-left: 8px;

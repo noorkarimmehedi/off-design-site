@@ -190,8 +190,20 @@ export function Audit({ page }: { page: Page }) {
   const [aims, setAims] = useState<Record<string, Aim>>(start);
   const [seen, setSeen] = useState<Set<Who>>(() => new Set());
   const [press, setPress] = useState<Record<string, number>>({});
-  // Reduced motion, and the first frame anyone sees, show every note
-  const [shown, setShown] = useState(page.notes.length);
+  // Notes start hidden so the first frame doesn't flash them all before the cursors begin;
+  // reduced motion shows every note at once instead
+  const [shown, setShown] = useState(0);
+  useEffect(() => {
+    if (reduce) {
+      setShown(page.notes.length);
+      return;
+    }
+    // off screen, the stage goes back to empty, so scrolling back starts cleanly too
+    if (!inView) {
+      setShown(0);
+      setSeen(new Set());
+    }
+  }, [reduce, inView, page.notes.length]);
 
   useLoop(inView && !reduce, async (wait) => {
     setSeen(new Set());
@@ -319,7 +331,7 @@ export function Audit({ page }: { page: Page }) {
                   <Typed
                     text={n.text}
                     on={i < shown}
-                    reduce={reduce || !inView}
+                    reduce={reduce}
                   />
                 </p>
               </li>

@@ -160,6 +160,7 @@ export const GRAMBANGLA_CATALOG: Catalog = {
         { id: "warehouses", name: "Multi-warehouse stock", detail: "Stock tracked per warehouse.", price: 0, compareAt: 1000, bundled: true, required: true },
         { id: "returns", name: "Returns management", detail: "Log and track returns and refunds.", price: 0, compareAt: 1000, bundled: true, required: true },
         { id: "team", name: "Team roles & activity log", detail: "Staff accounts, permissions and a log of who did what.", price: 0, compareAt: 1000, bundled: true, required: true },
+        { id: "warranty", name: "6-month service warranty", detail: "From launch day, six months of after-sales service: bug fixes, small changes, and a monthly check that orders, courier and payments are running smoothly.", price: 0, compareAt: 2000, bundled: true, required: true },
       ],
     },
     {
@@ -185,6 +186,6 @@ export const GRAMBANGLA_CATALOG: Catalog = {
     ["Content", "You provide your logo, product photos and prices. The timeline starts once we have them."],
     ["Third-party costs", "Domain, hosting, SMS and payment-gateway fees are not included and are billed at cost."],
     ["Ownership", "Once the final payment is made, everything we build is fully yours."],
-    ["Support", "30 days of free bug fixes after launch. Ongoing support is available monthly."],
+    ["Support", "6-month service warranty from launch day: bug fixes and small changes at no cost. Ongoing support is available monthly after that."],
   ],
 }
