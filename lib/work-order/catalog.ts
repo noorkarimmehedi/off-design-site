@@ -4,6 +4,7 @@ import { WEB_ADMIN_LANDING_CATALOG } from "./catalogs/web-admin-landing"
 import { ICEY_CATALOG } from "./catalogs/icey"
 import { GRAMBANGLA_CATALOG } from "./catalogs/grambangla"
 import { WATERANDPLANT_CATALOG } from "./catalogs/waterandplant"
+import { SHOPDESK_CATALOG } from "./catalogs/shopdesk"
 import type { Catalog, Feature, Line, Selection } from "./types"
 
 export type { Catalog, Feature, FeatureGroup, FeaturePointGroup, Line, Selection } from "./types"
@@ -16,6 +17,7 @@ export const CATALOGS: Record<string, Catalog> = {
   [ICEY_CATALOG.id]: ICEY_CATALOG,
   [GRAMBANGLA_CATALOG.id]: GRAMBANGLA_CATALOG,
   [WATERANDPLANT_CATALOG.id]: WATERANDPLANT_CATALOG,
+  [SHOPDESK_CATALOG.id]: SHOPDESK_CATALOG,
 }
 
 export const DEFAULT_CATALOG_ID = MERCHANT_CATALOG.id

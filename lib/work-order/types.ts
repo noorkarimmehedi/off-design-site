@@ -12,6 +12,10 @@ export type Feature = {
   pointGroups?: FeaturePointGroup[]
   /** Short callout shown under the detail even while the features are folded */
   highlight?: string
+  /** Word on the highlight's tag. Defaults to "New". */
+  highlightTag?: string
+  /** A link shown under the row, e.g. a demo to look at */
+  link?: { label: string; href: string }
   price: number
   compareAt: number
   /** Always part of the order; shown ticked and locked */

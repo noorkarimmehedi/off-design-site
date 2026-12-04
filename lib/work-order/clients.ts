@@ -58,6 +58,14 @@ export const CLIENTS: Record<string, ClientPreset> = {
     logo: "waterandplant.png",
     badge: { words: ["Superfoods.", "Microgreens.", "Natural Living."], color: "#1A4E8C" },
   },
+  // Shopdesk (shopdeskbd.com) — 10 storefront templates in Figma for its merchants, ৳8,000 each = ৳80,000.
+  // Brand orange from the shopdeskbd.com logo.
+  shopdesk: {
+    name: "Shopdesk",
+    catalog: "shopdesk",
+    logo: "shopdesk.png",
+    badge: { words: ["Organic Food.", "Clothing.", "Footwear."], color: "#FE4504" },
+  },
 }
 
 /** "bengal-mart" → "Bengal Mart"; Bangla slugs keep their script ("সেরা-খাবার" → "সেরা খাবার") */

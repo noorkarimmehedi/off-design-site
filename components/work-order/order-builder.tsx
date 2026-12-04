@@ -302,9 +302,15 @@ export default function OrderBuilder({
                     {f.detail && <p>{f.detail}</p>}
                     {f.highlight && (
                       <p className="d-hl">
-                        <span className="hl-tag">New</span>
+                        <span className="hl-tag">{f.highlightTag ?? "New"}</span>
                         {f.highlight}
                       </p>
+                    )}
+                    {f.link && (
+                      <a className="d-link" href={f.link.href} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+                        {f.link.label}
+                        <span aria-hidden="true">↗</span>
+                      </a>
                     )}
                     {f.points && f.points.length > 0 && <Scope count={f.points.length}>{<ul>{f.points.map((p) => <li key={p}>{p}</li>)}</ul>}</Scope>}
                     {f.pointGroups && f.pointGroups.length > 0 && <ScopeGroups groups={f.pointGroups} />}

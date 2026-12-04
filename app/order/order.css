@@ -72,6 +72,32 @@
   font-size: 12px;
   font-weight: 500;
 }
+/* A link under a row (catalog `link`), e.g. a demo to open */
+.wo .d-row a.d-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  min-height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+@media (hover: hover) {
+  .wo .d-row a.d-link:hover {
+    background: var(--fg);
+    color: var(--bg, #fff);
+  }
+}
+.wo .d-row a.d-link:focus-visible {
+  outline: 2px solid var(--hl);
+  outline-offset: 2px;
+}
 .wo .scope-in .scope-hl {
   margin: 2px 0 14px;
   padding: 12px 14px;
