@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react"
+import { Fragment, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react"
 import { createPortal } from "react-dom"
 import {
   BANK,
@@ -15,6 +15,7 @@ import {
   type Selection,
 } from "@/lib/work-order/catalog"
 import { TakaFlow } from "@/components/ui/number-flow"
+import SlotCombo from "./slot-combo"
 import SignatureField, { type SignatureFieldHandle } from "./signature-field"
 import TaglineBadge from "./tagline-badge"
 import type { ClientBadge } from "@/lib/work-order/clients"
@@ -52,6 +53,8 @@ export default function OrderBuilder({
   heroLogo?: string
 }) {
   const [selection, setSelection] = useState<Selection>(() => defaultSelection(catalog, preset))
+  // What the client typed into a row's open slots (feature id → one value per slot)
+  const [slotValues, setSlotValues] = useState<Record<string, string[]>>({})
   const [business, setBusiness] = useState(clientName ?? "")
   const [signer, setSigner] = useState("")
   const [phone, setPhone] = useState("")
@@ -163,6 +166,7 @@ export default function OrderBuilder({
           phone,
           email,
           selection,
+          choices: slotValues,
           signature,
           agreed: true,
           reference,
@@ -266,8 +270,8 @@ export default function OrderBuilder({
               const on = qty > 0
               const fixed = Boolean(f.required || locked)
               return (
+                <Fragment key={f.id}>
                 <div
-                  key={f.id}
                   role="checkbox"
                   aria-checked={on}
                   aria-disabled={fixed}
@@ -292,6 +296,7 @@ export default function OrderBuilder({
                       <span className="c-now">
                         {priceLabel(f)}
                         {f.perUnit && <small>each</small>}
+                        {f.priceNote && <small className="pn">{f.priceNote}</small>}
                       </span>
                       {showWas && <span className="c-was">{taka(f.compareAt)}</span>}
                     </span>
@@ -332,8 +337,35 @@ export default function OrderBuilder({
                   <span className="c-now">
                     {priceLabel(f)}
                     {f.perUnit && <small>each</small>}
+                    {f.priceNote && <small className="pn">{f.priceNote}</small>}
                   </span>
                 </div>
+                {f.slots && f.slots.length > 0 && (
+                  <div className="d-slots-wrap" role="group" aria-label={`${f.name}: your choices`}>
+                    <ol className="d-slots">
+                      {f.slots.map((slot, i) => (
+                        <li key={slot.label}>
+                          <SlotCombo
+                            label={slot.label}
+                            placeholder={slot.hint}
+                            options={f.slotOptions ?? []}
+                            disabled={locked}
+                            value={slotValues[f.id]?.[i] ?? ""}
+                            onChange={(v) =>
+                              setSlotValues((all) => {
+                                const next = [...(all[f.id] ?? f.slots!.map(() => ""))]
+                                next[i] = v
+                                return { ...all, [f.id]: next }
+                              })
+                            }
+                          />
+                        </li>
+                      ))}
+                    </ol>
+                    <p className="d-slots-note">Pick from the list or type your own. You can also tell us later.</p>
+                  </div>
+                )}
+                </Fragment>
               )
             })}
           </section>

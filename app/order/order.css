@@ -72,6 +72,157 @@
   font-size: 12px;
   font-weight: 500;
 }
+/* Open slots the client fills in (catalog `slots`), e.g. the sector for each template: a text box per
+   slot with suggestions. Three columns on wide screens, one compact row each on phones. */
+.wo .d-row:has(+ .d-slots-wrap) {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.wo .d-slots-wrap {
+  padding: 14px 0 16px 38px;
+  border-bottom: 1px solid var(--rule);
+}
+.wo .d-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wo .d-slots .slot {
+  position: relative;
+}
+.wo .d-slots .slot[data-open] {
+  z-index: 10;
+}
+.wo .d-slots label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 0 0 12px;
+  border: 1px dashed var(--rule);
+  border-radius: 10px;
+  cursor: text;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+.wo .d-slots label:focus-within {
+  border-style: solid;
+  border-color: var(--fg);
+}
+.wo .d-slots label:has(input:not(:placeholder-shown)) {
+  border-style: solid;
+  background: var(--tile);
+}
+.wo .d-slots .n {
+  flex: none;
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.wo .d-slots input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--fg);
+  font: 500 16px var(--font);
+}
+.wo .d-slots input::placeholder {
+  color: var(--muted);
+  font-weight: 400;
+  opacity: 0.8;
+}
+.wo .d-slots .chev {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.wo .d-slots .chev svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 160ms var(--ease-out);
+}
+.wo .d-slots .slot[data-open] .chev svg {
+  transform: rotate(180deg);
+}
+/* Suggestions: same width as the box, opening just under it */
+.wo .d-slots .slot-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  max-height: 232px;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: 0 0 0 1px var(--rule), 0 16px 40px -12px rgb(0 0 0 / 0.45);
+  transform-origin: top center;
+  animation: slot-in 140ms var(--ease-out);
+}
+@keyframes slot-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+.wo .d-slots .slot-list li {
+  padding: 9px 10px;
+  border-radius: 7px;
+  font-size: 15px;
+  color: var(--fg);
+  cursor: pointer;
+}
+.wo .d-slots .slot-list li[data-active] {
+  background: var(--tile-hi);
+}
+.wo .d-slots .slot-list li[aria-selected="true"] {
+  font-weight: 500;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wo .d-slots .slot-list {
+    animation: none;
+  }
+}
+.wo .d-slots-note {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+@media (max-width: 809px) {
+  .wo .d-slots-wrap {
+    padding-left: 33px;
+  }
+  .wo .d-slots {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .wo .d-row .m-price .c-now small.pn {
+    display: block;
+    margin-left: 0;
+  }
+}
+
 /* A link under a row (catalog `link`), e.g. a demo to open */
 .wo .d-row a.d-link {
   display: inline-flex;
@@ -1301,6 +1452,10 @@
   }
   .wo .wo-hero .b-logo {
     margin-right: 0;
+  }
+  /* ...and so does the tagline pill, so "by arc. for <name>" stays on one line */
+  .wo .wo-hero .tag-badge {
+    display: none;
   }
   .wo .hero-foot {
     grid-template-columns: 1fr;

@@ -1,4 +1,4 @@
-import type { Catalog, Feature } from "../types"
+import type { Catalog } from "../types"
 
 // Shopdesk (shopdeskbd.com, commerce software for Bangladeshi shops) buys storefront templates in Figma to
 // offer its merchants: ৳8,000 each for home, product and checkout, desktop + mobile. The first order is 10,
@@ -9,16 +9,35 @@ const DEMO_URL = "https://www.figma.com/design/KsKKoqKi30D4fZPFLzNrpM/Dawah-Stor
 const PAGES = "Home, product and checkout pages, each for desktop (1440) and mobile (390)."
 
 // Examples only: Shopdesk chooses the actual sectors
-const EXAMPLES = ["Clothing", "Footwear", "Cosmetics & skincare", "Electronics & gadgets", "Home & kitchen", "Jewellery", "Kids & toys", "Bags & accessories", "Health & wellness"]
+const EXAMPLES = ["Clothing", "Footwear", "Cosmetics", "Electronics", "Home & kitchen", "Jewellery", "Kids & toys", "Bags", "Health & wellness"]
 
-const sector = (n: number, example: string): Feature => ({
-  id: `template-${n}`,
-  name: `Template ${String(n).padStart(2, "0")} · Sector of your choice`,
-  detail: `For example ${example.toLowerCase()}. Same three pages, desktop and mobile.`,
-  price: 8000,
-  compareAt: 8000,
-  required: true,
-})
+// Offered in every slot; Shopdesk can pick one or type its own
+const SECTORS = [
+  "Clothing",
+  "Women's fashion",
+  "Men's fashion",
+  "Footwear",
+  "Cosmetics & skincare",
+  "Perfume & attar",
+  "Electronics & gadgets",
+  "Mobile accessories",
+  "Home & kitchen",
+  "Furniture & décor",
+  "Jewellery",
+  "Watches",
+  "Kids & toys",
+  "Baby care",
+  "Bags & accessories",
+  "Health & wellness",
+  "Pharmacy",
+  "Grocery",
+  "Sweets & bakery",
+  "Books & stationery",
+  "Sports & fitness",
+  "Pet supplies",
+  "Islamic products",
+  "Gifts & flowers",
+]
 
 export const SHOPDESK_CATALOG: Catalog = {
   id: "shopdesk",
@@ -40,7 +59,7 @@ export const SHOPDESK_CATALOG: Catalog = {
         {
           id: "template-1",
           name: "Template 01 · Organic food",
-          detail: `Built from dawahbd.com. ${PAGES}`,
+          detail: PAGES,
           highlight: "You can view it in Figma now. Download and use open up once payment is made.",
           highlightTag: "Demo",
           link: { label: "View the demo in Figma", href: DEMO_URL },
@@ -53,8 +72,20 @@ export const SHOPDESK_CATALOG: Catalog = {
     {
       id: "sectors",
       title: "Your sectors",
-      note: "Templates 02–10, chosen by you",
-      features: EXAMPLES.map((example, i) => sector(i + 2, example)),
+      note: "Templates 02–10",
+      features: [
+        {
+          id: "sectors",
+          name: "Nine templates, sectors chosen by you",
+          detail: "Write the sector for each one and we design a template for it. Same three pages, desktop and mobile.",
+          slots: EXAMPLES.map((example, i) => ({ label: String(i + 2).padStart(2, "0"), hint: `e.g. ${example}` })),
+          slotOptions: SECTORS,
+          priceNote: "9 × ৳8,000",
+          price: 72000,
+          compareAt: 72000,
+          required: true,
+        },
+      ],
     },
   ],
   terms: [

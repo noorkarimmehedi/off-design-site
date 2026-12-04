@@ -16,6 +16,13 @@ export type Feature = {
   highlightTag?: string
   /** A link shown under the row, e.g. a demo to look at */
   link?: { label: string; href: string }
+  /** Small note under the price, e.g. "9 × ৳8,000" */
+  priceNote?: string
+  /** Open slots the client fills in (e.g. the sectors for each template): one text box per slot,
+      with suggestions they can pick or ignore. Sent with the signed order. */
+  slots?: { label: string; hint: string }[]
+  /** Suggestions offered in every slot */
+  slotOptions?: string[]
   price: number
   compareAt: number
   /** Always part of the order; shown ticked and locked */

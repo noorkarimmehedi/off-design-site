@@ -14,6 +14,8 @@ type Body = {
   phone?: string
   email?: string
   selection?: Selection
+  /** What the client wrote into a row's open slots: feature id → one value per slot */
+  choices?: Record<string, unknown>
   signature?: string
   agreed?: boolean
   /** Bank transaction reference for the advance */
@@ -96,6 +98,12 @@ export async function POST(req: Request) {
   // Prices always come from the catalogue, never from the browser
   const catalog = getCatalog(body.catalog)
   const order = priceSelection(body.selection ?? {}, catalog)
+  // Slot answers (e.g. the sector for each template), only for rows that have slots
+  const choices = order.lines.flatMap((l) => {
+    const raw = body.choices?.[l.feature.id]
+    if (!l.feature.slots || !Array.isArray(raw)) return []
+    return l.feature.slots.map((slot, i) => ({ slot: slot.label, value: clean(raw[i], 60) }))
+  })
   const now = new Date()
   const number = workOrderNumber(now)
   const origin = new URL(req.url).origin
@@ -129,6 +137,9 @@ export async function POST(req: Request) {
         h2("Selected features"),
         ...order.lines.map((l) => bullet(text(`${lineLabel(l)} — `), text(priceLabel(l.feature, l.price), true), text(`  (was ${taka(l.compareAt)})`))),
         para(text("Total "), text(taka(order.total), true), text(` · compare-at ${taka(order.compareAt)} · saving ${taka(order.savings)}`)),
+        ...(choices.length
+          ? [h2("Their choices"), ...choices.map((c) => bullet(text(`${c.slot}: `, true), text(c.value || "— to be confirmed")))]
+          : []),
         para(text("Advance due (50%) "), text(taka(order.advance), true), text(` · final ${taka(order.total - order.advance)}`)),
         h2("Advance payment"),
         para(text("Advance due "), text(taka(order.advance), true), text(` · reference ${reference || "—"}`)),
