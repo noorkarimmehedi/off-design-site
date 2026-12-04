@@ -4,7 +4,7 @@ import type { Catalog } from "../types"
 // offer its merchants: ৳8,000 each for home, product and checkout, desktop + mobile. The first order is 10,
 // one per sector. Template 1 (organic food, built from dawahbd.com) is already made and shared view-only;
 // Shopdesk picks the other nine sectors. Fixed scope, ৳80,000, 50% advance.
-const DEMO_URL = "https://www.figma.com/design/KsKKoqKi30D4fZPFLzNrpM/Dawah-Storefront-Template?node-id=12-5"
+const DEMO_URL = "https://www.figma.com/design/KsKKoqKi30D4fZPFLzNrpM/Dawah-Storefront-Template?node-id=0-1"
 
 const PAGES = "Home, product and checkout pages, each for desktop (1440) and mobile (390)."
 
