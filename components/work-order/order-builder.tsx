@@ -18,7 +18,7 @@ import { TakaFlow } from "@/components/ui/number-flow"
 import SlotCombo from "./slot-combo"
 import SignatureField, { type SignatureFieldHandle } from "./signature-field"
 import TaglineBadge from "./tagline-badge"
-import type { ClientBadge } from "@/lib/work-order/clients"
+import type { ClientBadge, HeroWordmark } from "@/lib/work-order/clients"
 
 const WHATSAPP = "+880 1733-670129"
 const WA_LINK = "https://api.whatsapp.com/send/?phone=8801733670129"
@@ -39,6 +39,7 @@ export default function OrderBuilder({
   nameLocked = false,
   badge,
   heroLogo,
+  heroWordmark,
 }: {
   slug: string
   clientName?: string
@@ -51,6 +52,7 @@ export default function OrderBuilder({
   badge?: ClientBadge
   /** Brand logo drawn in the hero before the client's name */
   heroLogo?: string
+  heroWordmark?: HeroWordmark
 }) {
   const [selection, setSelection] = useState<Selection>(() => defaultSelection(catalog, preset))
   // What the client typed into a row's open slots (feature id → one value per slot)
@@ -214,7 +216,13 @@ export default function OrderBuilder({
               {badge && <TaglineBadge words={badge.words} color={badge.color} />}
               {heroLogo && <img className="b-logo" src={heroLogo} alt="" width={279} height={329} draggable={false} />}
               {/* Follows the Business name field, so a corrected spelling shows here too */}
-              <span className={`who ${isBangla(who) ? "bn" : ""}${heroLogo ? " with-logo" : ""}`}>{who || "you"}</span>
+              {heroWordmark && (
+                <span className="b-word" aria-hidden="true">
+                  <img src={heroWordmark.mark} alt="" style={{ aspectRatio: heroWordmark.markRatio }} draggable={false} />
+                  <span className="b-word-text" style={{ aspectRatio: heroWordmark.textRatio, WebkitMaskImage: `url(${heroWordmark.text})`, maskImage: `url(${heroWordmark.text})` }} />
+                </span>
+              )}
+              <span className={`who ${isBangla(who) ? "bn" : ""}${heroLogo ? " with-logo" : ""}${heroWordmark ? " with-word" : ""}`}>{who || "you"}</span>
             </span>
           </span>
         </h1>

@@ -49,6 +49,29 @@
   vertical-align: -0.2em;
 }
 
+/* Client's wordmark (clients.ts `heroWordmark`): phones only, in place of the typed name. The lettering
+   is a mask filled with the text colour; the mark keeps its brand colour. */
+.wo .wo-hero .b-word {
+  display: none;
+  align-items: center;
+  gap: 0.17em;
+  height: 0.8em;
+  vertical-align: -0.04em;
+}
+.wo .wo-hero .b-word img,
+.wo .wo-hero .b-word-text {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+.wo .wo-hero .b-word-text {
+  background-color: var(--fg);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
 /* Highlighted part of a deliverable (catalog `highlight`): a callout under the detail that shows
    while folded, and a tinted section inside the unfolded features. iMessage blue. */
 .wo {
@@ -1452,6 +1475,17 @@
   }
   .wo .wo-hero .b-logo {
     margin-right: 0;
+  }
+  .wo .wo-hero .b-word {
+    display: inline-flex;
+  }
+  .wo .wo-hero .who.with-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   /* ...and so does the tagline pill, so "by arc. for <name>" stays on one line */
   .wo .wo-hero .tag-badge {

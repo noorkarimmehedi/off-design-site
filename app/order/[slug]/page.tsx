@@ -42,7 +42,7 @@ export default async function ClientOrderPage({ params }: { params: Promise<{ sl
       <div className="print:hidden">
         <HomeHeader />
       </div>
-      <OrderBuilder slug={slug} clientName={client.name} preset={client.selection} catalog={catalog} nameLocked={client.locked} badge={client.badge} heroLogo={client.heroLogo} />
+      <OrderBuilder slug={slug} clientName={client.name} preset={client.selection} catalog={catalog} nameLocked={client.locked} badge={client.badge} heroLogo={client.heroLogo} heroWordmark={client.heroWordmark} />
       <SiteFoot />
       <ScrollReveal />
     </main>

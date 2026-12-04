@@ -16,7 +16,13 @@ export type ClientPreset = {
   heroLogo?: string
   /** Brand pill before the client's name in the hero; its words take turns */
   badge?: ClientBadge
+  /** Phones only: the client's wordmark in place of their typed name in the hero */
+  heroWordmark?: HeroWordmark
 }
+
+/** Coloured mark + lettering. The lettering is a white mask in public/ drawn in the page's text colour,
+    so it reads on the dark and the light theme; `ratio` is the lettering's width / height. */
+export type HeroWordmark = { mark: string; text: string; markRatio: number; textRatio: number; label: string }
 
 export type ClientBadge = { words: string[]; color: string }
 
@@ -65,6 +71,7 @@ export const CLIENTS: Record<string, ClientPreset> = {
     catalog: "shopdesk",
     logo: "shopdesk.png",
     badge: { words: ["Organic Food.", "Clothing.", "Footwear."], color: "#FE4504" },
+    heroWordmark: { mark: "/clients/shopdesk-mark.png", text: "/clients/shopdesk-word.png", markRatio: 67 / 72, textRatio: 332 / 72, label: "Shopdesk" },
   },
 }
 
@@ -88,6 +95,7 @@ export function resolveClient(slug: string): {
   logo?: string
   heroLogo?: string
   badge?: ClientBadge
+  heroWordmark?: HeroWordmark
 } {
   const saved = CLIENTS[slug] ?? CLIENTS[safeDecode(slug)]
   if (saved) return { ...saved, locked: saved.locked ?? true }
