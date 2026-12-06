@@ -33,6 +33,9 @@ const nextConfig = {
         { source: "/gw/:path*", destination: "https://gw.dott-redirect.workers.dev/gw/:path*" },
         { source: "/sslcommerz", destination: "https://sslcommerz.dott-redirect.workers.dev/sslcommerz/" },
         { source: "/sslcommerz/:path*", destination: "https://sslcommerz.dott-redirect.workers.dev/sslcommerz/:path*" },
+        // ICEy website demo (O · Hard Sun at the root; all directions under it) on the icey-demo Worker
+        { source: "/icey-demo", destination: "https://icey-demo.dott-redirect.workers.dev/icey-demo/" },
+        { source: "/icey-demo/:path*", destination: "https://icey-demo.dott-redirect.workers.dev/icey-demo/:path*" },
       ],
     }
   },
