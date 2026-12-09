@@ -40,18 +40,6 @@ const SECTORS = [
   "Gifts & flowers",
 ]
 
-// Offered for each landing page; Shopdesk can pick one or type its own
-const LANDING_KINDS = [
-  "Single product",
-  "Combo offer",
-  "Sale or campaign",
-  "Eid or festival offer",
-  "Pre-order",
-  "New arrival launch",
-  "Brand story",
-  "Lead form or sign-up",
-]
-
 export const SHOPDESK_CATALOG: Catalog = {
   id: "shopdesk",
   name: "Storefront templates",
@@ -61,7 +49,7 @@ export const SHOPDESK_CATALOG: Catalog = {
   headline: "your quotation.",
   lead: "Ten storefront templates for your merchants, one for each sector, and two landing pages.",
   blurb:
-    "Each template is a full Figma design: home, product and checkout, on desktop and mobile. The first, organic food, is ready to view now. You choose the other nine sectors and what each landing page is for.",
+    "Each template is a full Figma design: home, product and checkout, on desktop and mobile. The first, organic food, is ready to view now. You choose the other nine sectors and a category for each landing page.",
   groups: [
     {
       id: "ready",
@@ -108,12 +96,12 @@ export const SHOPDESK_CATALOG: Catalog = {
         {
           id: "landing-pages",
           name: "Two landing pages",
-          detail: "A single long sales page each, in Figma, for desktop (1440) and mobile (390). Write what each one is for.",
+          detail: "A single long sales page each, in Figma, for desktop (1440) and mobile (390). Choose the category for each one.",
           slots: [
-            { label: "LP 1", hint: "e.g. Single product" },
-            { label: "LP 2", hint: "e.g. Sale or campaign" },
+            { label: "LP 1", hint: "e.g. Cosmetics & skincare" },
+            { label: "LP 2", hint: "e.g. Electronics & gadgets" },
           ],
-          slotOptions: LANDING_KINDS,
+          slotOptions: SECTORS,
           priceNote: "2 × ৳6,000",
           price: 12000,
           compareAt: 12000,
@@ -128,7 +116,7 @@ export const SHOPDESK_CATALOG: Catalog = {
     ["Sectors", "Shopdesk chooses the sectors for templates 02–10 (for example clothing or footwear). Each template is designed around its sector's products."],
     ["Each template", "Home, product and checkout pages, each designed for desktop (1440) and mobile (390), as Figma files."],
     ["Demo", "The organic food template can be viewed now, view only. It can't be downloaded, duplicated or used until payment is made."],
-    ["Landing pages", "Two single-page landing pages at ৳6,000 each, designed for desktop (1440) and mobile (390) in Figma. Shopdesk tells us what each one is for (for example a single product or a sale)."],
+    ["Landing pages", "Two single-page landing pages at ৳6,000 each, designed for desktop (1440) and mobile (390) in Figma. Shopdesk chooses the category for each one (for example cosmetics or electronics)."],
     ["Handover", "Editable Figma files for all 10 templates and both landing pages are shared once the final payment is made."],
   ],
 }
