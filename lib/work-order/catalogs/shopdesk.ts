@@ -3,7 +3,8 @@ import type { Catalog } from "../types"
 // Shopdesk (shopdeskbd.com, commerce software for Bangladeshi shops) buys storefront templates in Figma to
 // offer its merchants: ৳8,000 each for home, product and checkout, desktop + mobile. The first order is 10,
 // one per sector. Template 1 (organic food, built from dawahbd.com) is already made and shared view-only;
-// Shopdesk picks the other nine sectors. Fixed scope, ৳80,000, 50% advance.
+// Shopdesk picks the other nine sectors. Two landing pages (single long page, desktop + mobile) at ৳6,000 each
+// were added on 2026-12-09. Fixed scope, ৳92,000, 50% advance.
 const DEMO_URL = "https://www.figma.com/design/KsKKoqKi30D4fZPFLzNrpM/Dawah-Storefront-Template?node-id=0-1"
 
 const PAGES = "Home, product and checkout pages, each for desktop (1440) and mobile (390)."
@@ -39,6 +40,18 @@ const SECTORS = [
   "Gifts & flowers",
 ]
 
+// Offered for each landing page; Shopdesk can pick one or type its own
+const LANDING_KINDS = [
+  "Single product",
+  "Combo offer",
+  "Sale or campaign",
+  "Eid or festival offer",
+  "Pre-order",
+  "New arrival launch",
+  "Brand story",
+  "Lead form or sign-up",
+]
+
 export const SHOPDESK_CATALOG: Catalog = {
   id: "shopdesk",
   name: "Storefront templates",
@@ -46,9 +59,9 @@ export const SHOPDESK_CATALOG: Catalog = {
   hideCompareAt: true,
   mode: "quote",
   headline: "your quotation.",
-  lead: "Ten storefront templates for your merchants, one for each sector.",
+  lead: "Ten storefront templates for your merchants, one for each sector, and two landing pages.",
   blurb:
-    "Each one is a full Figma design: home, product and checkout, on desktop and mobile. The first, organic food, is ready to view now. You choose the other nine sectors.",
+    "Each template is a full Figma design: home, product and checkout, on desktop and mobile. The first, organic food, is ready to view now. You choose the other nine sectors and what each landing page is for.",
   groups: [
     {
       id: "ready",
@@ -87,13 +100,35 @@ export const SHOPDESK_CATALOG: Catalog = {
         },
       ],
     },
+    {
+      id: "landing",
+      title: "Landing pages",
+      note: "2 pages",
+      features: [
+        {
+          id: "landing-pages",
+          name: "Two landing pages",
+          detail: "A single long sales page each, in Figma, for desktop (1440) and mobile (390). Write what each one is for.",
+          slots: [
+            { label: "LP 1", hint: "e.g. Single product" },
+            { label: "LP 2", hint: "e.g. Sale or campaign" },
+          ],
+          slotOptions: LANDING_KINDS,
+          priceNote: "2 × ৳6,000",
+          price: 12000,
+          compareAt: 12000,
+          required: true,
+        },
+      ],
+    },
   ],
   terms: [
-    ["Delivery", "All 10 templates within 3 weeks from the date the advance is confirmed and the nine sectors are chosen."],
-    ["Payment", "50% advance (৳40,000) to confirm and start work; the remaining 50% (৳40,000) on delivery of all 10 templates."],
+    ["Delivery", "All 10 templates and both landing pages within 3 weeks from the date the advance is confirmed and the nine sectors are chosen."],
+    ["Payment", "50% advance (৳46,000) to confirm and start work; the remaining 50% (৳46,000) on delivery of all 10 templates and both landing pages."],
     ["Sectors", "Shopdesk chooses the sectors for templates 02–10 (for example clothing or footwear). Each template is designed around its sector's products."],
     ["Each template", "Home, product and checkout pages, each designed for desktop (1440) and mobile (390), as Figma files."],
     ["Demo", "The organic food template can be viewed now, view only. It can't be downloaded, duplicated or used until payment is made."],
-    ["Handover", "Editable Figma files for all 10 templates are shared once the final payment is made."],
+    ["Landing pages", "Two single-page landing pages at ৳6,000 each, designed for desktop (1440) and mobile (390) in Figma. Shopdesk tells us what each one is for (for example a single product or a sale)."],
+    ["Handover", "Editable Figma files for all 10 templates and both landing pages are shared once the final payment is made."],
   ],
 }

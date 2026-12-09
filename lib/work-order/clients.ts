@@ -64,7 +64,7 @@ export const CLIENTS: Record<string, ClientPreset> = {
     logo: "waterandplant.png",
     badge: { words: ["Superfoods.", "Microgreens.", "Natural Living."], color: "#1A4E8C" },
   },
-  // Shopdesk (shopdeskbd.com) — 10 storefront templates in Figma for its merchants, ৳8,000 each = ৳80,000.
+  // Shopdesk (shopdeskbd.com) — 10 storefront templates in Figma for its merchants, ৳8,000 each, + 2 landing pages at ৳6,000 = ৳92,000.
   // Brand orange from the shopdeskbd.com logo.
   shopdesk: {
     name: "Shopdesk",
