@@ -104,6 +104,15 @@ export async function POST(req: Request) {
     if (!l.feature.slots || !Array.isArray(raw)) return []
     return l.feature.slots.map((slot, i) => ({ slot: slot.label, value: clean(raw[i], 60) }))
   })
+  // The same answers as one line per row for the "Choices" column, e.g. "02: Clothing · 03: Footwear"
+  const choicesText = order.lines
+    .flatMap((l) => {
+      const raw = body.choices?.[l.feature.id]
+      if (!l.feature.slots || !Array.isArray(raw)) return []
+      return [l.feature.slots.map((slot, i) => `${slot.label}: ${clean(raw[i], 60) || "TBC"}`).join(" · ")]
+    })
+    .join("\n")
+    .slice(0, 2000)
   const now = new Date()
   const number = workOrderNumber(now)
   const origin = new URL(req.url).origin
@@ -121,6 +130,7 @@ export async function POST(req: Request) {
         Status: { select: { name: "Payment review" } },
         "Payment ref": { rich_text: reference ? [{ text: { content: reference } }] : [] },
         "Payment slip": { checkbox: Boolean(slip) },
+        Choices: { rich_text: choicesText ? [{ text: { content: choicesText } }] : [] },
         Features: { multi_select: order.lines.map((l) => ({ name: l.feature.name.replace(/,/g, "") })) },
         Total: { number: order.total },
         "Compare-at": { number: order.compareAt },
