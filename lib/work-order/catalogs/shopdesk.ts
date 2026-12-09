@@ -98,8 +98,8 @@ export const SHOPDESK_CATALOG: Catalog = {
           name: "Two landing pages",
           detail: "A single long sales page each, in Figma, for desktop (1440) and mobile (390). Choose the category for each one.",
           slots: [
-            { label: "LP 1", hint: "e.g. Cosmetics & skincare" },
-            { label: "LP 2", hint: "e.g. Electronics & gadgets" },
+            { label: "LP 1", hint: "e.g. Cosmetics" },
+            { label: "LP 2", hint: "e.g. Electronics" },
           ],
           slotOptions: SECTORS,
           priceNote: "2 × ৳6,000",
