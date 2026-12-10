@@ -13,7 +13,7 @@ const PAGES = "Home, product and checkout pages, each for desktop (1440) and mob
 const EXAMPLES = ["Clothing", "Footwear", "Cosmetics", "Electronics", "Home & kitchen", "Jewellery", "Kids & toys", "Bags", "Health & wellness"]
 
 // Offered in every slot; Shopdesk can pick one or type its own
-const SECTORS = [
+export const SECTORS = [
   "Clothing",
   "Women's fashion",
   "Men's fashion",

@@ -73,6 +73,14 @@ export const CLIENTS: Record<string, ClientPreset> = {
     badge: { words: ["Organic Food.", "Clothing.", "Footwear."], color: "#FE4504" },
     heroWordmark: { mark: "/clients/shopdesk-mark.png", text: "/clients/shopdesk-word.png", markRatio: 67 / 72, textRatio: 332 / 72, label: "Shopdesk" },
   },
+  // Shopdesk's second order — 13 landing pages at ৳6,000 each = ৳78,000. Same brand as above.
+  "shopdesk-landing-pages": {
+    name: "Shopdesk",
+    catalog: "shopdesk-landing",
+    logo: "shopdesk.png",
+    badge: { words: ["Cosmetics.", "Electronics.", "Clothing."], color: "#FE4504" },
+    heroWordmark: { mark: "/clients/shopdesk-mark.png", text: "/clients/shopdesk-word.png", markRatio: 67 / 72, textRatio: 332 / 72, label: "Shopdesk" },
+  },
 }
 
 /** "bengal-mart" → "Bengal Mart"; Bangla slugs keep their script ("সেরা-খাবার" → "সেরা খাবার") */
