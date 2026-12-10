@@ -70,6 +70,8 @@ export type Catalog = {
   blurb: string
   groups: FeatureGroup[]
   terms: [string, string][]
+  /** Bank account for the advance, when this quotation is paid somewhere other than the default BANK */
+  bank?: [string, string][]
 }
 
 /** Selection: feature id → quantity (1 for on/off features) */

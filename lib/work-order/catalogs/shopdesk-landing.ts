@@ -33,6 +33,13 @@ export const SHOPDESK_LANDING_CATALOG: Catalog = {
       ],
     },
   ],
+  // Paid into this account, not the default Eastern Bank one (2026-12-11)
+  bank: [
+    ["Account name", "NUR MOMIN"],
+    ["Account number", "1072403530001"],
+    ["Bank", "BRAC Bank"],
+    ["Branch", "Gulshan Branch"],
+  ],
   terms: [
     ["Delivery", "All 13 landing pages within 4 weeks from the date the advance is confirmed and the categories are shared."],
     ["Payment", "50% advance (৳39,000) to confirm and start work; the remaining 50% (৳39,000) on delivery of all 13 landing pages."],

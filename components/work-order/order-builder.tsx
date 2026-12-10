@@ -533,7 +533,7 @@ export default function OrderBuilder({
                     <CopyButton value={String(order.advance)} label="advance amount" />
                   </div>
                   <dl className="kv bank">
-                    {BANK.map(([k, v]) => (
+                    {(catalog.bank ?? BANK).map(([k, v]) => (
                       <div key={k}>
                         <dt>{k}</dt>
                         <dd>
@@ -975,7 +975,7 @@ function PrintOrder({
       </div>
       <div className="mt-[3mm] flex justify-between gap-[6mm] text-[8.5pt] text-[#6f6a62]">
         <span>
-          <b className="font-medium text-[#141210]">Advance paid</b> by bank transfer · {BANK.map(([, v]) => v).slice(0, 3).join(" · ")}
+          <b className="font-medium text-[#141210]">Advance paid</b> by bank transfer · {(catalog.bank ?? BANK).map(([, v]) => v).slice(0, 3).join(" · ")}
         </span>
         <span className="shrink-0">
           {[reference.trim() && `Ref ${reference.trim()}`, hasSlip && "screenshot attached"].filter(Boolean).join(" · ")} · in review
