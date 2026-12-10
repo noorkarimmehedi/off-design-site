@@ -11,7 +11,7 @@ const EXAMPLES = ["Cosmetics", "Electronics", "Clothing", "Footwear", "Perfume",
 export const SHOPDESK_LANDING_CATALOG: Catalog = {
   id: "shopdesk-landing",
   name: "Landing pages",
-  delivery: "3 weeks",
+  delivery: "4 weeks",
   hideCompareAt: true,
   mode: "quote",
   headline: "your quotation.",
@@ -39,7 +39,7 @@ export const SHOPDESK_LANDING_CATALOG: Catalog = {
     },
   ],
   terms: [
-    ["Delivery", "All 13 landing pages within 3 weeks from the date the advance is confirmed and the categories are chosen."],
+    ["Delivery", "All 13 landing pages within 4 weeks from the date the advance is confirmed and the categories are chosen."],
     ["Payment", "50% advance (৳39,000) to confirm and start work; the remaining 50% (৳39,000) on delivery of all 13 landing pages."],
     ["Categories", "Shopdesk chooses the category for each landing page (for example cosmetics or electronics). Each page is designed around its category's products."],
     ["Each page", "A single long landing page, designed for desktop (1440) and mobile (390), as a Figma file."],
